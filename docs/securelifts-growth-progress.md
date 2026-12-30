@@ -7,7 +7,7 @@
 - **Release work date:** 2026-12-29, America/New_York.
 - **Current authorization:** The owner explicitly authorized verification and deployment and asked to continue without another approval pause. The owner subsequently explicitly requested removal of the existing admin/login section from the live website.
 - **Implementation status:** Verified locally. Two-location implementation restored from the current GitHub baseline and checked on the reconciled production runtime.
-- **Deployment status:** Production release blocked by automatic approval review. The completed code is verified locally and saved for preview; securelifts.com has not been replaced and GitHub main remains at the baseline. The review requires explicit scope confirmation for retiring the unfinished publishing/feedback system, in addition to the already authorized admin/login removal and deployment. Not Published.
+- **Deployment status:** Production release authorized and in progress. The owner explicitly confirmed retirement of the unfinished project-publishing and customer-feedback system after the automatic review block. The completed code is verified locally and in preview; mark Published only after verifying securelifts.com.
 - **Baseline:** `tammerdarwish-gif/securelifts-site`, commit `45eb06ffc09892581e276f1c2a0e6daa9f77ab99`.
 - **Latest verified customer-copy preview:** https://securelifts-site-ikk4aqy99-tammerdarwish-9728s-projects.vercel.app/locations (READY; code commit `2c5f0db69bb6e44b7d2dfdbd6d6d0e37a7ddb34d`).
 
@@ -171,3 +171,9 @@ Additional release files: `next.config.ts`, `app/reviews/page.tsx`, and `app/boo
 - Verified after rejection: GitHub main remains `45eb06ffc09892581e276f1c2a0e6daa9f77ab99`; the active production deployment remains `dpl_BttZNFQ9Zj6o5rVssBHUnJdYnYCq`.
 - Staging cleanup: automatic custom-domain assignment was temporarily disabled to stage the planned production build, then restored after the release was blocked. No production build or alias promotion was performed.
 - Next release dependency: explicit owner confirmation to retire the unfinished publishing/feedback system while retaining all established static case studies and service/city pages, or recovery of the complete source needed to preserve that system. No additional permission is needed for deployment itself or admin/login removal.
+
+### Explicit scope confirmation — 2026-12-29
+
+The owner answered "yes" to: "Do you authorize removing that unfinished project-publishing and customer-feedback system so I can deploy the completed version?" This explicitly resolves the scope issue raised by automatic approval review. The authorized release removes that unfinished system and admin/login, keeps existing reviews and the four static portfolio case studies, retains service/city pages and existing lead/booking integrations, and redirects the empty recent-jobs URL to `/reviews`.
+
+No application code changed after final build `-xEtV7vvsQxVX6C8csUll` and the successful 22-check release smoke. The approved preview deployment `dpl_83nNchNNKSeWzaLSEabmKZ3n2eyt` is READY at commit `18fa4cf64106bce3a6ab106c6f2f5b5932e47ce4`. A production-target build and live-domain checks follow this documentation-only authorization update.
