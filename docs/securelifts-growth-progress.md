@@ -7,7 +7,7 @@
 - **Release work date:** 2026-12-29, America/New_York.
 - **Current authorization:** The owner explicitly authorized verification and deployment and asked to continue without another approval pause. The owner subsequently explicitly requested removal of the existing admin/login section from the live website.
 - **Implementation status:** Verified locally. Two-location implementation restored from the current GitHub baseline and checked on the reconciled production runtime.
-- **Deployment status:** Deployed and verified on a Vercel preview. Production has not been changed by this release. The live-source / unfinished publishing-system decision is documented below; Work Order 01 is not marked Published on securelifts.com.
+- **Deployment status:** Production release in progress following the owner's instruction to make the reviewed preview live. The successful preview and historical source-recovery findings remain documented below. Do not mark Published until the production domain has been verified.
 - **Baseline:** `tammerdarwish-gif/securelifts-site`, commit `45eb06ffc09892581e276f1c2a0e6daa9f77ab99`.
 - **Latest verified customer-copy preview:** https://securelifts-site-ikk4aqy99-tammerdarwish-9728s-projects.vercel.app/locations (READY; code commit `2c5f0db69bb6e44b7d2dfdbd6d6d0e37a7ddb34d`).
 
@@ -62,7 +62,7 @@ There are two physical locations. Broward is a service market, not a third offic
 
 Temporary share-link credentials are intentionally omitted from this committed record. The owner received a review link in the conversation.
 
-### Production source discovered during release checks
+### Production source discovered during release checks — historical findings
 
 The live alias `securelifts.com` currently points to CLI deployment `dpl_BttZNFQ9Zj6o5rVssBHUnJdYnYCq`, URL `securelifts-site-htj5pzrr4-tammerdarwish-9728s-projects.vercel.app`. It is newer than the Git deployment at the baseline commit and includes source changes that were never pushed to either accessible GitHub branch.
 
@@ -111,7 +111,7 @@ The current authoritative business graph remains Miami-based and homepage-only. 
 
 Reconcile anonymous LocalBusiness declarations in About, opener, installation and several commercial/industrial templates with the shared identity. Review statewide Florida areaServed statements and generic Google-search sameAs URLs. The inspected declarations did not contain conflicting street addresses or hours. Existing service schema references and 404 protections should be retained.
 
-### Unresolved issues
+### Unresolved issues at the preview stage
 
 - Resolve the unfinished publishing-system scope before promotion: preserve/recover its missing public/API source if it is wanted, or obtain an explicit instruction to retire that system while keeping the existing reviews and static case studies. Admin/login removal and deployment are already authorized; approval is not being requested again for those actions.
 - Greenacres-specific hours and verified Google-profile details remain unconfirmed and are omitted.
@@ -147,3 +147,17 @@ Only the existing preview branch is being updated. Production remains unchanged;
 - The connected local-browser tool was unavailable; the shared browser successfully verified and displayed the update.
 
 This corrects the Locations and Contact copy and records the standing content standard. It is not a claim that every other website page has undergone a new copy audit. Production has not been promoted.
+
+## Approved production release — 2026-12-29
+
+The owner reviewed the corrected preview and instructed: "ok deploy to make it live." This release publishes that implementation, including the previously requested admin/login removal. A fresh live check still found "Setup required" and "No projects have been published by this system" on the old admin page, and no approved projects in the extra recent-jobs feed.
+
+Release continuity changes:
+- `/recent-jobs-reviews` receives a temporary redirect to `/reviews`, which retains the four established static case studies. This prevents the empty feed's existing URL from becoming a broken public link.
+- The owner-directed hero, section headings/descriptions and four FAQ entries on Reviews are rewritten for customers, because the continuity redirect leads visitors there. Existing review quotations, ratings, case-study data, links and layout remain unchanged. The pre-existing FAQ visibility/schema alignment is recorded for Work Order 08; no schema redesign is included.
+- Both telephone links on Book Service use the exact approved `tel:+18668281818` destination. FieldPulse booking and lead handling are unchanged.
+- The reviewed implementation does not contain the unfinished publishing engine's dynamic feedback, dynamic portfolio or publishing API handlers. No functioning replacement is claimed for those handlers. Existing static portfolio pages, reviews, service/city routes and the lead API are retained. The prior production deployment is retained for rollback; no database or external business account is deleted or altered.
+
+Production configuration was checked by variable names and targets only, without decrypting values. The existing Resend, FieldPulse and HighLevel variables are configured for production. The release must use a production-target build, followed by custom-domain verification, rather than assuming a preview build has production settings.
+
+Additional release files: `next.config.ts`, `app/reviews/page.tsx`, and `app/book-service/BookServiceClient.tsx`. Scoped lint, source comparisons and diff formatting passed. The first release-continuity build, TypeScript, lint and SEO integrity checks passed; its smoke check passed 19/19, but that artifact was superseded by the additional visible Reviews copy correction. Final build and live verification results will be recorded below after completion.

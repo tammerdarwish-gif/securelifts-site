@@ -380,6 +380,12 @@ const nextConfig: NextConfig = {
     return [
       ...legacyRedirects,
       ...cityAliasRedirects,
+      // Retire the unfinished empty feed for this release while retaining reviews and case studies.
+      {
+        source: "/recent-jobs-reviews",
+        destination: "/reviews",
+        permanent: false,
+      },
       {
         source: "/locations/:city-fl",
         destination: "/garage-door-repair/:city",

@@ -63,7 +63,7 @@ export default function BookServicePage() {
 
             <div className="mt-8 flex flex-col gap-4 sm:flex-row">
               <a
-                href="tel:18668281818"
+                href="tel:+18668281818"
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-7 py-4 font-bold !text-white transition hover:bg-red-700"
               >
                 <FaPhoneAlt />
@@ -141,7 +141,7 @@ export default function BookServicePage() {
               </p>
 
               <a
-                href="tel:18668281818"
+                href="tel:+18668281818"
                 className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-6 py-3 text-base font-semibold !text-white shadow-md transition hover:bg-red-700 hover:shadow-lg"
               >
                 <FaPhoneAlt />

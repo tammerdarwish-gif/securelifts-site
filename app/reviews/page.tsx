@@ -91,20 +91,20 @@ const trustPoints = [
 
 const faqs = [
   {
-    q: "What kind of reviews does SecureLifts show here?",
-    a: "This page highlights customer feedback and project-based proof from residential and commercial work so visitors can see both service quality and real completed jobs.",
+    q: "What can I learn from SecureLifts customer reviews?",
+    a: "Read about customers' garage door repair, installation, and commercial service experiences to help you plan your own project.",
   },
   {
-    q: "Why include case studies on a reviews page?",
-    a: "Because plain star ratings are not enough. Case studies show the type of work completed, the project quality, and the level of job complexity.",
+    q: "How can these projects help me choose a new garage door?",
+    a: "The case studies show door styles, products, and completed installations. Compare the examples, then contact our team to discuss options for your property.",
   },
   {
-    q: "Can I use this page to send visitors to project examples?",
-    a: "Yes. That is one of the main reasons this page is useful. It builds trust and then pushes visitors deeper into real installations and proof content.",
+    q: "Where can I see examples of completed garage door installations?",
+    a: "Explore the Coconut Grove, Miami Beach, Pinecrest, and Coconut Creek case studies linked above to see installation details and project photos.",
   },
   {
-    q: "Should this page only focus on residential work?",
-    a: "No. A stronger reviews page should show both residential and commercial proof so homeowners and business buyers each see relevant trust signals.",
+    q: "Does SecureLifts serve both homes and businesses?",
+    a: "Yes. We provide garage door services for residential and commercial properties across South Florida. Contact our team to discuss your home, warehouse, or business.",
   },
 ];
 
@@ -175,15 +175,15 @@ export default function ReviewsPage() {
           <div className="relative mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
             <div>
               <p className="mb-4 text-sm font-bold uppercase tracking-[0.22em] text-red-400">
-                Reviews & Project Proof
+                Customer Reviews & Projects
               </p>
               <h1 className="max-w-4xl text-4xl font-black tracking-tight md:text-5xl xl:text-6xl">
                 Real customer feedback and real garage door results
               </h1>
               <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-200">
-                This page is built to do what most review pages fail to do:
-                show trust, show proof, and push visitors into real project
-                examples that make the company feel credible.
+                See what homeowners and businesses say about their garage door
+                service. Explore completed South Florida installations to find
+                ideas for your own property.
               </p>
 
               <div className="mt-8 flex flex-col gap-4 sm:flex-row">
@@ -209,10 +209,10 @@ export default function ReviewsPage() {
                   Commercial Feedback
                 </div>
                 <div className="rounded-xl border border-white/10 bg-white/5 px-4 py-3">
-                  Real Project Proof
+                  Completed Projects
                 </div>
                 <div className="rounded-xl border border-white/10 bg-white/5 px-4 py-3">
-                  South Florida Focus
+                  South Florida Service
                 </div>
               </div>
             </div>
@@ -238,12 +238,12 @@ export default function ReviewsPage() {
                 What Customers Are Saying
               </p>
               <h2 className="text-3xl font-black tracking-tight md:text-4xl">
-                Reviews that actually help people trust the company
+                Garage door service experiences from our customers
               </h2>
               <p className="mt-4 text-lg leading-8 text-slate-600">
-                Most visitors do not just want stars. They want proof that your
-                company handles emergency repairs, custom installs, and business
-                jobs the right way.
+                Read about emergency repairs, residential installations, and
+                warehouse door service from customers who have worked with
+                SecureLifts.
               </p>
             </div>
 
@@ -276,15 +276,15 @@ export default function ReviewsPage() {
             <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
               <div>
                 <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-red-600">
-                  Why This Page Matters
+                  Garage Door Services
                 </p>
                 <h2 className="text-3xl font-black tracking-tight md:text-4xl">
-                  A review page should not be dead weight
+                  Service for your home or business
                 </h2>
                 <p className="mt-4 text-lg leading-8 text-slate-600">
-                  This page should build trust fast, then move the visitor into
-                  stronger proof like case studies, product pages, and service
-                  pages.
+                  Explore repair and installation options for your property.
+                  From residential garage doors to commercial and warehouse
+                  doors, our team can help you plan your next service or upgrade.
                 </p>
               </div>
 
@@ -307,15 +307,15 @@ export default function ReviewsPage() {
             <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
               <div className="max-w-3xl">
                 <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-red-600">
-                  Case Study Scroller
+                  Completed Projects
                 </p>
                 <h2 className="text-3xl font-black tracking-tight md:text-4xl">
-                  Scroll through real project examples
+                  Explore South Florida garage door installations
                 </h2>
                 <p className="mt-4 text-lg leading-8 text-slate-600">
-                  This is the right place to surface your project proof in a
-                  more visual way instead of burying it in blog or search
-                  results.
+                  View project photos, door selections, and installation details
+                  from Coconut Grove, Miami Beach, Pinecrest, and Coconut Creek.
+                  Select a case study to learn more.
                 </p>
               </div>
 
