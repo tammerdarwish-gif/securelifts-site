@@ -225,6 +225,17 @@ img {
   color: var(--brand-ink) !important;
 }
 
+/* Phone CTAs stay red and white independently of the decorative brand palette. */
+a[href^="tel:"]:is(.bg-red-500, .bg-red-600, .bg-red-700, .bg-red-800) {
+  background-color: #dc2626 !important;
+  color: #ffffff !important;
+}
+
+a[href^="tel:"]:is(.bg-red-500, .bg-red-600, .bg-red-700, .bg-red-800):hover {
+  background-color: #b91c1c !important;
+  color: #ffffff !important;
+}
+
 .border-slate-900,
 .border-slate-950,
 .border-gray-900 {

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FaArrowRight, FaCheckCircle, FaMapMarkerAlt, FaPhoneAlt } from "react-icons/fa";
 import { getAllCitySlugs, getCityData } from "@/lib/cityPages";
+import { SITE_IDENTITY } from "@/lib/siteIdentity";
 
 function formatCityName(slug: string) {
   return slug
@@ -64,11 +65,11 @@ export default function LocationsPage() {
 
             <div className="mt-8 flex flex-wrap gap-4">
               <a
-                href="tel:18668281818"
+                href={SITE_IDENTITY.phoneHref}
                 className="inline-flex items-center gap-2 rounded-xl bg-red-600 px-7 py-4 font-bold text-white transition hover:bg-red-700"
               >
                 <FaPhoneAlt />
-                Call (866) 828-1818
+                Call {SITE_IDENTITY.phoneDisplay}
               </a>
 
               <Link
@@ -80,6 +81,89 @@ export default function LocationsPage() {
               </Link>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section
+        id="our-locations"
+        aria-labelledby="our-locations-heading"
+        className="mx-auto max-w-7xl scroll-mt-24 px-6 py-16 md:py-20"
+      >
+        <div className="max-w-3xl">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-red-600">
+            Two physical locations
+          </p>
+          <h2
+            id="our-locations-heading"
+            className="mt-3 text-3xl font-black tracking-tight md:text-5xl"
+          >
+            Our Locations
+          </h2>
+          <p className="mt-5 text-lg leading-8 text-slate-600">
+            Our Miami and Greenacres locations support garage door service from{" "}
+            {SITE_IDENTITY.serviceCorridor}. Our service area covers the three
+            counties below.
+          </p>
+          <ul aria-label="Counties served" className="mt-5 flex flex-wrap gap-3">
+            {SITE_IDENTITY.counties.map((county) => (
+              <li
+                key={county}
+                className="rounded-full bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-700"
+              >
+                {county.replace(/, FL$/, "")}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
+          {SITE_IDENTITY.locations.map((location) => (
+            <article
+              key={location.id}
+              aria-labelledby={`location-${location.id}-heading`}
+              className="flex flex-col rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
+            >
+              <div className="flex items-center gap-3">
+                <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-red-50 text-red-600">
+                  <FaMapMarkerAlt className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <h3
+                  id={`location-${location.id}-heading`}
+                  className="text-2xl font-black tracking-tight text-slate-900"
+                >
+                  {location.label}
+                </h3>
+              </div>
+              <address className="mt-5 text-base not-italic leading-7 text-slate-700">
+                {location.displayAddress}
+              </address>
+              <a
+                href={location.directionsUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Get directions to ${location.label} (opens in a new tab)`}
+                className="mt-4 inline-flex min-h-11 items-center gap-2 self-start font-bold text-red-600 hover:text-red-700"
+              >
+                Get Directions
+                <FaArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+              <div className="mt-auto grid gap-3 pt-6 lg:grid-cols-2">
+                <a
+                  href={SITE_IDENTITY.phoneHref}
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-red-700"
+                >
+                  <FaPhoneAlt className="shrink-0" aria-hidden="true" />
+                  Call {SITE_IDENTITY.phoneDisplay}
+                </a>
+                <Link
+                  href="/book-service"
+                  className="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-bold !text-slate-900 transition hover:bg-slate-100"
+                >
+                  Book Service
+                </Link>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 

@@ -2,6 +2,8 @@
 
 Date: 2026-08-23
 
+Work Order 01 address confirmation restored for release: 2026-12-29 (owner-supplied work order dated 2026-11-03; initial local implementation 2026-12-22).
+
 ## Canonical code identity
 
 - Public name: SecureLifts
@@ -11,7 +13,7 @@ Date: 2026-08-23
 - Primary phone: (866) 828-1818 / +1-866-828-1818
 - Primary email: info@securelifts.com
 - Service area: South Florida; Miami-Dade, Broward and Palm Beach counties
-- Hours: Monday–Friday 8:00 AM–5:00 PM; Saturday 9:00 AM–4:00 PM; Sunday closed
+- Miami hours: Monday–Friday 8:00 AM–5:00 PM; Saturday 9:00 AM–4:00 PM; Sunday closed
 - BBB description: BBB A+ Rated; do not describe SecureLifts as BBB Accredited
 
 These values are centralized in `lib/siteIdentity.ts`.
@@ -24,7 +26,13 @@ Management confirmed the published hours on 2026-08-24. These hours are centrali
 
 Management confirmed on 2026-08-24 that the correct website claim is `BBB A+ Rated`. The live BBB profile shows an A+ rating and explicitly states that SecureLifts is not BBB Accredited. Website components must not use the BBB Accredited label or accreditation seal.
 
-The proposed `5000 Lake Worth Rd Unit 505, Greenacres, FL 33463` location is not published. It must not be added until management confirms that it is operational, separately staffed during published hours, has permanent SecureLifts signage and receives customers.
+## Confirmed second operating location
+
+The owner-supplied Work Order 01 confirms `5000 Lake Worth Road, Unit 505, Greenacres, FL 33463` as the second physical operating location and explicitly authorizes listing it on the website. This supersedes the earlier hold on displaying the Greenacres address. Both physical locations share the typed location collection in `lib/siteIdentity.ts`; `primaryLocation` remains an alias for Miami for existing consumers.
+
+Greenacres-specific hours, customer visiting arrangements, staffing/signage details, coordinates and Google Business Profile links are not supplied by this work order. Do not copy Miami's hours or staffed-storefront claim to Greenacres. Listing the confirmed address is not a claim that a separate Google profile has been verified.
+
+The approved service corridor is Jupiter through Homestead across Miami-Dade, Broward and Palm Beach counties. Broward is a service market, not a third physical office. Website implementation and deployment status are recorded separately in `docs/securelifts-growth-progress.md`.
 
 ## Conflicts reported outside current source code
 

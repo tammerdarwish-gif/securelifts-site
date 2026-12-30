@@ -1,0 +1,99 @@
+# SecureLifts Growth Progress
+
+## Work Order 01 — locations and release preparation
+
+- **Owner work-order date:** 2026-11-03.
+- **Initial local implementation:** 2026-12-22; no commit, push or deployment was authorized at that time.
+- **Release work date:** 2026-12-29, America/New_York.
+- **Current authorization:** The owner explicitly authorized verification and deployment and asked to continue without another approval pause. The owner subsequently explicitly requested removal of the existing admin/login section from the live website.
+- **Implementation status:** Verified locally. Two-location implementation restored from the current GitHub baseline and checked on the reconciled production runtime.
+- **Deployment status:** Production has not been changed by this release. A production-source preservation issue is documented below. Do not mark Published based on a local build or preview.
+- **Baseline:** `tammerdarwish-gif/securelifts-site`, commit `45eb06ffc09892581e276f1c2a0e6daa9f77ab99`.
+
+### Existing work discovered
+
+The earlier scratch checkout was unavailable on December 29. A new checkout of GitHub main was created. Both accessible GitHub branches still pointed to the same baseline, and the new working tree was clean. No repository AGENTS.md, previous growth-progress document or saved master work-order file was in that checkout. The previous local changes were restored without replacing existing service, booking or analytics code.
+
+The repository's existing manual business review records management approval on 2026-08-24 for Miami's staffed office, customer visits and published hours. Those approved Miami facts remain. The owner's confirmed Greenacres address supersedes the previous hold on listing it, without implying Greenacres hours or walk-in availability.
+
+### Business information implemented
+
+| Item | Confirmed value |
+| --- | --- |
+| Brand / legal relationship | SecureLifts / AAA Garage Door Inc., DBA SecureLifts |
+| Website | https://securelifts.com |
+| Phone | (866) 828-1818; `tel:+18668281818` |
+| Email | info@securelifts.com |
+| Miami | 8570 NW 70th St, Miami, FL 33166 |
+| Greenacres | 5000 Lake Worth Road, Unit 505, Greenacres, FL 33463 |
+| Service counties | Miami-Dade, Broward and Palm Beach |
+| Service corridor | Jupiter through Homestead |
+
+There are two physical locations. Broward is a service market, not a third office. Miami hours remain Monday–Friday 8:00 AM–5:00 PM, Saturday 9:00 AM–4:00 PM and Sunday closed. No Greenacres hours, coordinates, profiles, ratings or staffed-storefront claims were invented.
+
+### Files changed
+
+| File | Work performed |
+| --- | --- |
+| `lib/siteIdentity.ts` | Typed readonly location collection, stable IDs, both full addresses and Maps directions URLs. `primaryLocation` aliases the Miami record. Shared service corridor added. |
+| `app/contact/page.tsx` | Four contact cards including both locations, both locations in Business Info, Miami-only hours label, accessible directions links and link to Our Locations. |
+| `app/locations/page.tsx` | Two responsive physical-location cards before the existing city directory, directions/Call/Book Service actions, three service counties and corridor. City directory and routes preserved. |
+| `app/components/SiteFooter.tsx` | Both addresses and directions read directly from shared configuration. Navigation retained; mobile bottom spacing prevents the sticky Call/Request bar from covering footer links, while desktop spacing stays unchanged. |
+| `app/components/StickyCTA.tsx` | Mobile Call destination uses the approved shared E164 link. |
+| `app/globals.css` | Telephone-button-only rules preserve red backgrounds and white text despite existing orange theme overrides. Non-red booking buttons retained. |
+| `docs/manual-business-data-review.md` | Records confirmed Greenacres address and distinguishes unconfirmed branch-specific facts. |
+| `package.json`, `package-lock.json` | Preserve the active production Next.js/eslint-config-next 16.3.8 and sharp 0.35.5 versions instead of downgrading to the older Git baseline runtime. No admin/login code was added. |
+| `docs/securelifts-growth-progress.md` | Actual progress, validation, deployment status and continuation requirements. |
+
+### Production source discovered during release checks
+
+The live alias `securelifts.com` currently points to CLI deployment `dpl_BttZNFQ9Zj6o5rVssBHUnJdYnYCq`, URL `securelifts-site-htj5pzrr4-tammerdarwish-9728s-projects.vercel.app`. It is newer than the Git deployment at the baseline commit and includes source changes that were never pushed to either accessible GitHub branch.
+
+The active build has 102 route patterns; the Git baseline has 95. All 95 baseline patterns exist in the live build. The seven live-only patterns are:
+
+| Route | Required treatment |
+| --- | --- |
+| `/admin` | Owner explicitly requested removal. |
+| `/admin/[...section]` | Owner explicitly requested removal. |
+| `/admin/login` | Owner explicitly requested removal. |
+| `/api/publishing/[...path]` | Preserve unless its removal is separately requested; missing from Git baseline. |
+| `/feedback/[token]` | Preserve customer-facing route; missing from Git baseline. |
+| `/portfolio/[slug]` | Preserve customer-facing route; missing from Git baseline. |
+| `/recent-jobs-reviews` | Preserve customer-facing route; missing from Git baseline. |
+
+The current candidate intentionally has no admin/login implementation. That does not authorize silently dropping the four other live-only routes. A full-source recovery or an explicit instruction addressing those features is needed before promoting this baseline-derived candidate to production.
+
+The Vercel connector returned only 393 of 6,742 source/build tree entries, and its raw next.config.ts content response was truncated. It cannot establish complete source parity. Saved-file and prior-context searches did not locate the full production source archive. This limitation is not an approval problem; the owner has authorized the release.
+
+### Checks performed and actual results
+
+| Check | Result |
+| --- | --- |
+| Initial repository and diff review | Clean baseline; prior location work not pushed. Existing customer routes and booking/analytics source preserved. |
+| Initial restored implementation: TypeScript, lint and SEO integrity | Passed; SEO integrity covered 164 source files. |
+| Initial restored implementation: production build | Passed; 1,020 generated pages. |
+| Production runtime reconciliation | Package versions updated to match the active Next.js/eslint/sharp versions. The first typecheck after this update found stale generated .next types from the old version; generated build artifacts were cleared for a clean rebuild. |
+| Clean build and final code checks on reconciled runtime | Passed on Next.js 16.3.8: production compilation, TypeScript and all 1,020 generated pages completed; postbuild removed legacy polyfills from 963 HTML files. Separate npm run typecheck, npm run lint, npm run audit:seo and git diff --check all exited 0. SEO integrity covered 164 source files. |
+| Mobile/desktop browser verification | Passed: 239/239 focused assertions, zero failures and zero browser page errors. Chromium 158 tested 390×844, 1440×1000, 768×1024 and 320×740. Both addresses, full Maps destinations, approved E164 phone links, red/white Call buttons, non-red booking buttons, responsive cards, three counties, Miami-only hours and existing footer/city navigation were verified. 28 screenshots captured; representative layouts visually inspected. |
+| Booking and representative service/city routes | Passed: Book Service navigated to the existing booking page; FieldPulse iframe destination remained https://portal.fieldpulse.com/securelifts. Contact, Locations, booking, five county-representative city pages, commercial, industrial, opener and hurricane routes returned HTTP 200. External requests were blocked; no lead or booking was submitted. |
+| Admin removal in the candidate | /admin and /admin/login returned HTTP 404. No admin/login implementation is included. This is a candidate check, not a claim that live admin routes have already been removed. |
+| Final footer usability fix | Visual review found the existing global body padding reset let the sticky mobile bar cover footer navigation. Scoped footer padding fixed it. On final build V3X9sg2JndEbeZ1s2Ghjv, 8 page/viewport cases passed: 24/24 center hit-tests and 24/24 trial clicks, zero failures. Mobile bottom padding is 96px; desktop bottom and all top padding remain 32px. The final production build, typecheck, lint, SEO integrity and diff checks all exited 0 after this fix. |
+| Production promotion | Not performed; source-preservation issue above remains open. |
+
+The initial 239-check browser run used production build t5YfYubZ9JPpVGQ5o2c7P; the final targeted footer checks used V3X9sg2JndEbeZ1s2Ghjv after the spacing fix. The scratch-only QA runner stopped its local server cleanly. Non-blocking tool output included npm's existing http-proxy configuration warning and an outdated Browserslist data notice. No application-source workarounds were used to skip a failed gate.
+
+### Structured data — Work Order 08 follow-up
+
+The current authoritative business graph remains Miami-based and homepage-only. Existing business and website IDs remain stable. Work Order 08 must define the parent/two-location graph and Greenacres branch identity using confirmed facts; it must not copy Miami's hours or invent Greenacres coordinates, Google profiles or reviews.
+
+Reconcile anonymous LocalBusiness declarations in About, opener, installation and several commercial/industrial templates with the shared identity. Review statewide Florida areaServed statements and generic Google-search sameAs URLs. The inspected declarations did not contain conflicting street addresses or hours. Existing service schema references and 404 protections should be retained.
+
+### Unresolved issues
+
+- Recover/preserve the four live-only customer/API routes and complete production routing before promotion. Removal of admin/login alone is authorized; removal of other live features is not assumed.
+- Greenacres-specific hours and verified Google-profile details remain unconfirmed and are omitted.
+- Multi-location schema migration is deferred to Work Order 08.
+
+### Next dependency-ready work order
+
+Work Order 02: prepare the location/profile identity crosswalk using the two confirmed addresses and approved phone. Do not create a Broward office. Finish the current production-source preservation and release verification before treating Work Order 01 as published.

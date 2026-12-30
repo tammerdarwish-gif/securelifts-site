@@ -1,3 +1,49 @@
+export type SiteLocation = Readonly<{
+  id: string;
+  label: string;
+  streetAddress: string;
+  unit?: string;
+  addressLocality: string;
+  addressRegion: string;
+  postalCode: string;
+  addressCountry: string;
+  displayAddress: string;
+  mapsUrl: string;
+  directionsUrl: string;
+}>;
+
+const BUSINESS_LOCATIONS = [
+  {
+    id: "miami",
+    label: "Miami office",
+    streetAddress: "8570 NW 70th St",
+    addressLocality: "Miami",
+    addressRegion: "FL",
+    postalCode: "33166",
+    addressCountry: "US",
+    displayAddress: "8570 NW 70th St, Miami, FL 33166",
+    mapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=8570%20NW%2070th%20St%2C%20Miami%2C%20FL%2033166",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=8570%20NW%2070th%20St%2C%20Miami%2C%20FL%2033166",
+  },
+  {
+    id: "greenacres",
+    label: "Greenacres location",
+    streetAddress: "5000 Lake Worth Road, Unit 505",
+    unit: "505",
+    addressLocality: "Greenacres",
+    addressRegion: "FL",
+    postalCode: "33463",
+    addressCountry: "US",
+    displayAddress: "5000 Lake Worth Road, Unit 505, Greenacres, FL 33463",
+    mapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=5000%20Lake%20Worth%20Road%2C%20Unit%20505%2C%20Greenacres%2C%20FL%2033463",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=5000%20Lake%20Worth%20Road%2C%20Unit%20505%2C%20Greenacres%2C%20FL%2033463",
+  },
+] as const satisfies readonly SiteLocation[];
+
 export const SITE_IDENTITY = {
   publicName: "SecureLifts",
   legalName: "AAA Garage Door Inc.",
@@ -11,17 +57,10 @@ export const SITE_IDENTITY = {
   email: "info@securelifts.com",
   emailHref: "mailto:info@securelifts.com",
   bbbRatingDisplay: "BBB A+ Rated",
-  primaryLocation: {
-    label: "Miami office",
-    streetAddress: "8570 NW 70th St",
-    addressLocality: "Miami",
-    addressRegion: "FL",
-    postalCode: "33166",
-    addressCountry: "US",
-    displayAddress: "8570 NW 70th St, Miami, FL 33166",
-    mapsUrl:
-      "https://www.google.com/maps/search/?api=1&query=8570%20NW%2070th%20St%2C%20Miami%2C%20FL%2033166",
-  },
+  locations: BUSINESS_LOCATIONS,
+  // Keep the existing Miami identity available to current schema consumers.
+  primaryLocation: BUSINESS_LOCATIONS[0],
+  // These approved hours apply to Miami only; Greenacres hours are unconfirmed.
   businessHours: {
     weekdayDisplay: "Monday–Friday: 8:00 AM–5:00 PM",
     saturdayDisplay: "Saturday: 9:00 AM–4:00 PM",
@@ -46,6 +85,7 @@ export const SITE_IDENTITY = {
     ],
   },
   serviceArea: "South Florida",
+  serviceCorridor: "Jupiter through Homestead",
   counties: ["Miami-Dade County, FL", "Broward County, FL", "Palm Beach County, FL"],
   verifiedProfiles: [
     "https://www.bbb.org/us/fl/miami/profile/garage-doors/securelifts-0633-90173246",

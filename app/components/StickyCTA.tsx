@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { SITE_IDENTITY } from "@/lib/siteIdentity";
 
 export default function StickyCTA() {
   const pathname = usePathname();
@@ -15,7 +16,7 @@ export default function StickyCTA() {
       <div className="mx-auto max-w-md rounded-2xl border border-gray-200 bg-white p-2 shadow-[0_12px_30px_rgba(0,0,0,0.18)]">
         <div className="grid grid-cols-2 gap-2">
           <a
-            href="tel:18668281818"
+            href={SITE_IDENTITY.phoneHref}
             className="inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-5 py-3 text-sm font-semibold !text-white transition hover:bg-red-700"
           >
             Call Now
