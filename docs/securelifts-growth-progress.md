@@ -9,6 +9,7 @@
 - **Implementation status:** Verified locally. Two-location implementation restored from the current GitHub baseline and checked on the reconciled production runtime.
 - **Deployment status:** Deployed and verified on a Vercel preview. Production has not been changed by this release. The live-source / unfinished publishing-system decision is documented below; Work Order 01 is not marked Published on securelifts.com.
 - **Baseline:** `tammerdarwish-gif/securelifts-site`, commit `45eb06ffc09892581e276f1c2a0e6daa9f77ab99`.
+- **Latest verified customer-copy preview:** https://securelifts-site-ikk4aqy99-tammerdarwish-9728s-projects.vercel.app/locations (READY; code commit `2c5f0db69bb6e44b7d2dfdbd6d6d0e37a7ddb34d`).
 
 ### Existing work discovered
 
@@ -44,8 +45,9 @@ There are two physical locations. Broward is a service market, not a third offic
 | `docs/manual-business-data-review.md` | Records confirmed Greenacres address and distinguishes unconfirmed branch-specific facts. |
 | `package.json`, `package-lock.json` | Preserve the active production Next.js/eslint-config-next 16.3.8 and sharp 0.35.5 versions instead of downgrading to the older Git baseline runtime. No admin/login code was added. |
 | `docs/securelifts-growth-progress.md` | Actual progress, validation, deployment status and continuation requirements. |
+| `AGENTS.md` | Owner-required standard for customer-facing public copy, accurate local search language and rendered-copy review. |
 
-### Saved release candidate and hosted verification
+### Initial two-location preview and hosted verification
 
 - **GitHub branch:** `codex/wo01-two-locations-2026-12-29`.
 - **Release code commit:** `ffed96c530e8f3ff278c48a5689f8161585617d5`.
@@ -130,6 +132,18 @@ Changes in this revision:
 - Footer: reviewed; no copy correction needed.
 - AGENTS.md: recorded the standing customer-facing/local-search content standard, factual accuracy and rendered-copy review requirements.
 
-Validation before publication: copy/metadata build FLlT8Z_Om5P52SaZjmM_g, TypeScript, lint, SEO integrity (164 source files) and diff checks passed. Focused rendered-copy checks found all five old internal phrases absent, all three new statements present, both exact addresses preserved, and all 53 city destinations intact. A follow-up 320px geometry check found the wider Services label stretched directory cards; the row now permits wrapping. The final local rebuild/targeted recheck and updated hosted-preview verification are in progress.
+Validation before publication: copy/metadata build FLlT8Z_Om5P52SaZjmM_g, TypeScript, lint, SEO integrity (164 source files) and diff checks passed. Focused rendered-copy checks found all five old internal phrases absent, all three new statements present, both exact addresses preserved, and all 53 city destinations intact. A follow-up 320px geometry check found the wider Services label stretched directory cards; the row now permits wrapping. The final local build PVy9sw5Hmty-1pyoj8zNY, TypeScript, lint, SEO integrity and diff checks all passed. The focused final browser recheck passed 48/48 assertions with zero failures, including card/grid containment at 320px. Eight screenshots were captured and the local server stopped cleanly.
 
 Only the existing preview branch is being updated. Production remains unchanged; the previously documented publishing-system scope decision remains unresolved.
+
+### Verified publication of the copy correction
+
+- Release code commit: `2c5f0db69bb6e44b7d2dfdbd6d6d0e37a7ddb34d`.
+- Deployment: `dpl_Fv2y41nwq9qGK9oXjAGnqY1EL6rt`, state READY, preview environment.
+- Preview URL: https://securelifts-site-ikk4aqy99-tammerdarwish-9728s-projects.vercel.app
+- Hosted /locations and /contact returned HTTP 200. The five old internal phrases were absent. All three replacement service/scheduling statements rendered on Locations; the new customer-facing Contact FAQ heading rendered. Both complete addresses were preserved.
+- Hosted page title verified: Garage Door Service Areas in South Florida | SecureLifts.
+- The existing shared browser tab was navigated from the old immutable preview to this new preview. Its rendered page confirmed zero matches for the old search-coverage statement and the new scheduling statement present.
+- The connected local-browser tool was unavailable; the shared browser successfully verified and displayed the update.
+
+This corrects the Locations and Contact copy and records the standing content standard. It is not a claim that every other website page has undergone a new copy audit. Production has not been promoted.
