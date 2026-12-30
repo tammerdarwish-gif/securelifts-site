@@ -7,7 +7,7 @@
 - **Release work date:** 2026-12-29, America/New_York.
 - **Current authorization:** The owner explicitly authorized verification and deployment and asked to continue without another approval pause. The owner subsequently explicitly requested removal of the existing admin/login section from the live website.
 - **Implementation status:** Verified locally. Two-location implementation restored from the current GitHub baseline and checked on the reconciled production runtime.
-- **Deployment status:** Production has not been changed by this release. A production-source preservation issue is documented below. Do not mark Published based on a local build or preview.
+- **Deployment status:** Deployed and verified on a Vercel preview. Production has not been changed by this release. The live-source / unfinished publishing-system decision is documented below; Work Order 01 is not marked Published on securelifts.com.
 - **Baseline:** `tammerdarwish-gif/securelifts-site`, commit `45eb06ffc09892581e276f1c2a0e6daa9f77ab99`.
 
 ### Existing work discovered
@@ -45,6 +45,21 @@ There are two physical locations. Broward is a service market, not a third offic
 | `package.json`, `package-lock.json` | Preserve the active production Next.js/eslint-config-next 16.3.8 and sharp 0.35.5 versions instead of downgrading to the older Git baseline runtime. No admin/login code was added. |
 | `docs/securelifts-growth-progress.md` | Actual progress, validation, deployment status and continuation requirements. |
 
+### Saved release candidate and hosted verification
+
+- **GitHub branch:** `codex/wo01-two-locations-2026-12-29`.
+- **Release code commit:** `ffed96c530e8f3ff278c48a5689f8161585617d5`.
+- **Commit proof:** https://github.com/tammerdarwish-gif/securelifts-site/commit/ffed96c530e8f3ff278c48a5689f8161585617d5
+- **Preview deployment:** `dpl_GqRjUuoq3zQ1au5zSA21c8V7Y4RM`, state READY, created from that exact GitHub commit.
+- **Preview URL:** https://securelifts-site-9r4ogssmo-tammerdarwish-9728s-projects.vercel.app
+- **Vercel deployment record:** https://vercel.com/tammerdarwish-9728s-projects/securelifts-site/GqRjUuoq3zQ1au5zSA21c8V7Y4RM
+- **Hosted checks:** /locations, /contact and /book-service returned HTTP 200. Both addresses were verified in Contact/Locations main content and the shared footer. The booking page retained the existing FieldPulse destination. /admin and /admin/login returned HTTP 404. Preview responses carry X-Robots-Tag: noindex.
+- **Hosted browser check:** The temporary preview share link opened successfully without application login. Both location cards, exact addresses, tel:+18668281818 links, red rgb(220,38,38) Call buttons with white text and Book Service links were verified in the rendered page.
+- **Local/GitHub parity:** All ten changed files matched the saved GitHub commit byte for byte. The local checkout was synchronized to the release branch without discarding files.
+- **Live alias verification:** securelifts.com still points to dpl_BttZNFQ9Zj6o5rVssBHUnJdYnYCq. Main has not been updated and the preview has not been promoted.
+
+Temporary share-link credentials are intentionally omitted from this committed record. The owner received a review link in the conversation.
+
 ### Production source discovered during release checks
 
 The live alias `securelifts.com` currently points to CLI deployment `dpl_BttZNFQ9Zj6o5rVssBHUnJdYnYCq`, URL `securelifts-site-htj5pzrr4-tammerdarwish-9728s-projects.vercel.app`. It is newer than the Git deployment at the baseline commit and includes source changes that were never pushed to either accessible GitHub branch.
@@ -64,6 +79,12 @@ The active build has 102 route patterns; the Git baseline has 95. All 95 baselin
 The current candidate intentionally has no admin/login implementation. That does not authorize silently dropping the four other live-only routes. A full-source recovery or an explicit instruction addressing those features is needed before promoting this baseline-derived candidate to production.
 
 The Vercel connector returned only 393 of 6,742 source/build tree entries, and its raw next.config.ts content response was truncated. It cannot establish complete source parity. Saved-file and prior-context searches did not locate the full production source archive. This limitation is not an approval problem; the owner has authorized the release.
+
+### Additional live-state findings
+
+A subsequent direct read of the live pages found that /admin/login returns HTTP 200 and displays "Setup required" with instructions to connect a separate Supabase project and create the owner account. It also displays "No projects have been published by this system." The /recent-jobs-reviews page returns HTTP 200 but displays no approved projects and links to the existing Miami Beach and Pinecrest case studies.
+
+These observations indicate that the additional publishing feature is currently unconfigured; they are not a database audit or complete source recovery. The four original static portfolio case studies remain in the tested GitHub candidate. The owner has already authorized removing admin/login. Removing the associated public feedback/recent-jobs publishing features requires a clear scope decision; do not silently broaden the request. A full project ZIP is only necessary if those unpublished features must be retained.
 
 ### Checks performed and actual results
 
@@ -90,7 +111,7 @@ Reconcile anonymous LocalBusiness declarations in About, opener, installation an
 
 ### Unresolved issues
 
-- Recover/preserve the four live-only customer/API routes and complete production routing before promotion. Removal of admin/login alone is authorized; removal of other live features is not assumed.
+- Resolve the unfinished publishing-system scope before promotion: preserve/recover its missing public/API source if it is wanted, or obtain an explicit instruction to retire that system while keeping the existing reviews and static case studies. Admin/login removal and deployment are already authorized; approval is not being requested again for those actions.
 - Greenacres-specific hours and verified Google-profile details remain unconfirmed and are omitted.
 - Multi-location schema migration is deferred to Work Order 08.
 
