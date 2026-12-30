@@ -118,3 +118,18 @@ Reconcile anonymous LocalBusiness declarations in About, opener, installation an
 ### Next dependency-ready work order
 
 Work Order 02: prepare the location/profile identity crosswalk using the two confirmed addresses and approved phone. Do not create a Broward office. Finish the current production-source preservation and release verification before treating Work Order 01 as published.
+
+## Customer-facing copy correction — 2026-12-29
+
+The owner flagged visible SEO/implementation notes on Locations and instructed that all future public copy must address customers and support relevant search intent. This is now recorded in root AGENTS.md for future Codex work.
+
+Changes in this revision:
+- Locations: replaced the three internal SEO statements with service and scheduling benefits; rewrote the hero and city-directory descriptions for customers; clarified the directory Services links and retained their existing destinations.
+- Locations metadata: added the garage-door service intent to the title and accurate Miami, Greenacres and county information to the description. Canonical URL unchanged.
+- Contact: changed Contact Page FAQ to Questions About Our Services and simplified the online-booking instruction.
+- Footer: reviewed; no copy correction needed.
+- AGENTS.md: recorded the standing customer-facing/local-search content standard, factual accuracy and rendered-copy review requirements.
+
+Validation before publication: copy/metadata build FLlT8Z_Om5P52SaZjmM_g, TypeScript, lint, SEO integrity (164 source files) and diff checks passed. Focused rendered-copy checks found all five old internal phrases absent, all three new statements present, both exact addresses preserved, and all 53 city destinations intact. A follow-up 320px geometry check found the wider Services label stretched directory cards; the row now permits wrapping. The final local rebuild/targeted recheck and updated hosted-preview verification are in progress.
+
+Only the existing preview branch is being updated. Production remains unchanged; the previously documented publishing-system scope decision remains unresolved.

@@ -251,8 +251,8 @@ export default function ContactPage() {
                 <p className="mt-4 max-w-3xl text-lg leading-8 text-slate-600">
                   Whether your garage door is stuck, noisy, off track, damaged,
                   overdue for maintenance, or you need a full replacement, our
-                  team is ready to help. Call for urgent service or use the book
-                  service page to request an appointment.
+                  team is ready to help. Call for urgent service or book online
+                  to request an appointment.
                 </p>
 
                 <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -410,7 +410,7 @@ export default function ContactPage() {
           <div className="sl-container py-14 md:py-20">
             <div className="max-w-3xl">
               <h2 className="text-3xl font-black tracking-tight text-slate-900 md:text-4xl">
-                Contact Page FAQ
+                Questions About Our Services
               </h2>
               <p className="mt-4 text-lg leading-8 text-slate-600">
                 Straight answers to common questions before you call or book

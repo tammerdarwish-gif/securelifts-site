@@ -19,9 +19,9 @@ type CityListItem = {
 };
 
 export const metadata: Metadata = {
-  title: "South Florida Service Areas | SecureLifts",
+  title: "Garage Door Service Areas in South Florida | SecureLifts",
   description:
-    "Explore SecureLifts service areas across South Florida for garage door repair, broken spring replacement, opener repair, off-track repair, cable repair, maintenance, and emergency service.",
+    "Find our Miami and Greenacres locations. Garage door repair and installation in Miami-Dade, Broward, and Palm Beach counties. Call or book online.",
   alternates: {
     canonical: "https://securelifts.com/locations",
   },
@@ -57,10 +57,9 @@ export default function LocationsPage() {
               Garage Door Service Across South Florida
             </h1>
             <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-600">
-              Browse the South Florida cities where SecureLifts provides garage
-              door repair, broken spring replacement, opener repair, off-track
-              repair, cable repair, maintenance, roller replacement, panel
-              replacement, and emergency garage door service.
+              Get garage door repair, installation, and maintenance for your
+              home or business. Find your city below to explore local services,
+              or contact our team to schedule a service visit.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-4">
@@ -91,7 +90,7 @@ export default function LocationsPage() {
       >
         <div className="max-w-3xl">
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-red-600">
-            Two physical locations
+            Miami &amp; Greenacres
           </p>
           <h2
             id="our-locations-heading"
@@ -100,9 +99,9 @@ export default function LocationsPage() {
             Our Locations
           </h2>
           <p className="mt-5 text-lg leading-8 text-slate-600">
-            Our Miami and Greenacres locations support garage door service from{" "}
-            {SITE_IDENTITY.serviceCorridor}. Our service area covers the three
-            counties below.
+            Our Miami and Greenacres locations serve homes and businesses from{" "}
+            {SITE_IDENTITY.serviceCorridor}. Call or book online to schedule
+            garage door service at your property.
           </p>
           <ul aria-label="Counties served" className="mt-5 flex flex-wrap gap-3">
             {SITE_IDENTITY.counties.map((county) => (
@@ -170,9 +169,9 @@ export default function LocationsPage() {
       <section className="mx-auto max-w-7xl px-6 py-16">
         <div className="grid gap-4 md:grid-cols-3">
           {[
-            "City pages are built for South Florida search coverage",
-            "Each city links into core repair and replacement services",
-            "Use this page as the main hub for service-area discovery",
+            "Garage door repair, installation, and maintenance",
+            "Residential, commercial, and industrial service",
+            "Schedule service by phone or online",
           ].map((item) => (
             <div
               key={item}
@@ -189,15 +188,15 @@ export default function LocationsPage() {
         <div className="mx-auto max-w-7xl px-6 py-20">
           <div className="max-w-3xl">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-red-600">
-              Featured Cities
+              Local Garage Door Service
             </p>
             <h2 className="mt-3 text-4xl font-black leading-tight md:text-5xl">
-              Start with the main South Florida service areas
+              Find garage door service in your area
             </h2>
             <p className="mt-5 text-lg leading-8 text-slate-600">
-              These are some of the main city pages customers may search first.
-              Each city page is built to connect into the rest of your service
-              network.
+              Select your city for local repair options, spring replacement, and
+              garage door opener service. Our team can help you choose the right
+              service for your home or business.
             </p>
           </div>
 
@@ -263,15 +262,15 @@ export default function LocationsPage() {
       <section className="mx-auto max-w-7xl px-6 py-20">
         <div className="max-w-3xl">
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-red-600">
-            All Cities
+            Service Areas
           </p>
           <h2 className="mt-3 text-4xl font-black leading-tight md:text-5xl">
-            Browse all South Florida city pages
+            Find your city
           </h2>
           <p className="mt-5 text-lg leading-8 text-slate-600">
-            Use this complete city list to reach the local page you need. These
-            links help users and search engines move through the service-area
-            structure cleanly.
+            Choose your city to see the garage door services available in your
+            area. If you don’t see your city listed, call our team to check
+            service availability.
           </p>
         </div>
 
@@ -281,7 +280,7 @@ export default function LocationsPage() {
               key={city.slug}
               className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
             >
-              <div className="flex items-start justify-between gap-4">
+              <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <h3 className="text-xl font-black text-slate-900">{city.name}</h3>
                   <p className="mt-1 text-sm text-slate-500">
@@ -291,9 +290,10 @@ export default function LocationsPage() {
 
                 <Link
                   href={`/garage-door-repair/${city.slug}`}
+                  aria-label={`View garage door services in ${city.name}`}
                   className="inline-flex items-center gap-2 rounded-xl bg-red-600 px-4 py-2 text-sm font-bold text-white transition hover:bg-red-700"
                 >
-                  Visit
+                  Services
                   <FaArrowRight />
                 </Link>
               </div>
