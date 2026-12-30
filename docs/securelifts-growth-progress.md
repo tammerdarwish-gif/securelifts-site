@@ -7,7 +7,7 @@
 - **Release work date:** 2026-12-29, America/New_York.
 - **Current authorization:** The owner explicitly authorized verification and deployment and asked to continue without another approval pause. The owner subsequently explicitly requested removal of the existing admin/login section from the live website.
 - **Implementation status:** Verified locally. Two-location implementation restored from the current GitHub baseline and checked on the reconciled production runtime.
-- **Deployment status:** Production release in progress following the owner's instruction to make the reviewed preview live. The successful preview and historical source-recovery findings remain documented below. Do not mark Published until the production domain has been verified.
+- **Deployment status:** Production release blocked by automatic approval review. The completed code is verified locally and saved for preview; securelifts.com has not been replaced and GitHub main remains at the baseline. The review requires explicit scope confirmation for retiring the unfinished publishing/feedback system, in addition to the already authorized admin/login removal and deployment. Not Published.
 - **Baseline:** `tammerdarwish-gif/securelifts-site`, commit `45eb06ffc09892581e276f1c2a0e6daa9f77ab99`.
 - **Latest verified customer-copy preview:** https://securelifts-site-ikk4aqy99-tammerdarwish-9728s-projects.vercel.app/locations (READY; code commit `2c5f0db69bb6e44b7d2dfdbd6d6d0e37a7ddb34d`).
 
@@ -161,3 +161,13 @@ Release continuity changes:
 Production configuration was checked by variable names and targets only, without decrypting values. The existing Resend, FieldPulse and HighLevel variables are configured for production. The release must use a production-target build, followed by custom-domain verification, rather than assuming a preview build has production settings.
 
 Additional release files: `next.config.ts`, `app/reviews/page.tsx`, and `app/book-service/BookServiceClient.tsx`. Scoped lint, source comparisons and diff formatting passed. The first release-continuity build, TypeScript, lint and SEO integrity checks passed; its smoke check passed 19/19, but that artifact was superseded by the additional visible Reviews copy correction. Final build and live verification results will be recorded below after completion.
+
+### Final release validation and approval-review block
+
+- Final local build: `-xEtV7vvsQxVX6C8csUll`. Production build, TypeScript, lint, SEO integrity (164 files) and diff formatting all passed. The build generated 1,020 pages.
+- Final release-continuity smoke: 22/22 checks passed, zero failures/browser exceptions, local server stopped. Confirmed the 307 recent-jobs redirect, all four case-study routes returning 200, customer-facing Reviews headings and FAQ content, approved booking telephone links, unchanged FieldPulse iframe, and admin/login returning 404 in the candidate. No leads or bookings were submitted.
+- Release code commit: `0adc91df4a95772b4934f808294e2a21fbfa4a03`.
+- The attempted fast-forward of GitHub main was rejected by automatic approval review before execution. The stated reason was that deployment approval did not explicitly authorize removing the production-only publishing, feedback, dynamic portfolio and publishing API routes. The release was not attempted through another deployment path after that rejection.
+- Verified after rejection: GitHub main remains `45eb06ffc09892581e276f1c2a0e6daa9f77ab99`; the active production deployment remains `dpl_BttZNFQ9Zj6o5rVssBHUnJdYnYCq`.
+- Staging cleanup: automatic custom-domain assignment was temporarily disabled to stage the planned production build, then restored after the release was blocked. No production build or alias promotion was performed.
+- Next release dependency: explicit owner confirmation to retire the unfinished publishing/feedback system while retaining all established static case studies and service/city pages, or recovery of the complete source needed to preserve that system. No additional permission is needed for deployment itself or admin/login removal.
