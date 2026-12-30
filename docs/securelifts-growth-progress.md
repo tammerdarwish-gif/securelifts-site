@@ -6,8 +6,8 @@
 - **Initial local implementation:** 2026-12-22; no commit, push or deployment was authorized at that time.
 - **Release work date:** 2026-12-29, America/New_York.
 - **Current authorization:** The owner explicitly authorized verification and deployment and asked to continue without another approval pause. The owner subsequently explicitly requested removal of the existing admin/login section from the live website.
-- **Implementation status:** Verified locally. Two-location implementation restored from the current GitHub baseline and checked on the reconciled production runtime.
-- **Deployment status:** Production release authorized and in progress. The owner explicitly confirmed retirement of the unfinished project-publishing and customer-feedback system after the automatic review block. The completed code is verified locally and in preview; mark Published only after verifying securelifts.com.
+- **Implementation status:** Published and verified on securelifts.com. Both physical locations, customer-facing copy and lead-generation links are implemented and checked.
+- **Deployment status:** Published on 2026-12-29 (America/New_York). Production deployment `dpl_CtTGsuVDo3J5zTwRPdYhoDwv5geN`, commit `c5ce06c945651566a45752b97de240fa0c931860`, is READY and was confirmed behind securelifts.com. The owner explicitly authorized retirement of the unfinished publishing/customer-feedback system and admin/login. See the final production verification below.
 - **Baseline:** `tammerdarwish-gif/securelifts-site`, commit `45eb06ffc09892581e276f1c2a0e6daa9f77ab99`.
 - **Latest verified customer-copy preview:** https://securelifts-site-ikk4aqy99-tammerdarwish-9728s-projects.vercel.app/locations (READY; code commit `2c5f0db69bb6e44b7d2dfdbd6d6d0e37a7ddb34d`).
 
@@ -46,6 +46,9 @@ There are two physical locations. Broward is a service market, not a third offic
 | `package.json`, `package-lock.json` | Preserve the active production Next.js/eslint-config-next 16.3.8 and sharp 0.35.5 versions instead of downgrading to the older Git baseline runtime. No admin/login code was added. |
 | `docs/securelifts-growth-progress.md` | Actual progress, validation, deployment status and continuation requirements. |
 | `AGENTS.md` | Owner-required standard for customer-facing public copy, accurate local search language and rendered-copy review. |
+| `app/reviews/page.tsx` | Customer-facing headings, descriptions and FAQ copy; existing quotations, ratings, case-study data, layout and links preserved. |
+| `app/book-service/BookServiceClient.tsx` | Both main telephone links use the exact approved `tel:+18668281818`; FieldPulse booking unchanged. |
+| `next.config.ts` | Temporary `/recent-jobs-reviews` redirect to the existing `/reviews` page, preserving a useful public destination after authorized publishing-system retirement. |
 
 ### Initial two-location preview and hosted verification
 
@@ -119,7 +122,7 @@ Reconcile anonymous LocalBusiness declarations in About, opener, installation an
 
 ### Next dependency-ready work order
 
-Work Order 02: prepare the location/profile identity crosswalk using the two confirmed addresses and approved phone. Do not create a Broward office. Finish the current production-source preservation and release verification before treating Work Order 01 as published.
+Work Order 02: prepare the location/profile identity crosswalk using the two confirmed addresses and approved phone. Do not create a Broward office. Work Order 01 is now published; no Work Order 02 external-account changes were performed in this release.
 
 ## Customer-facing copy correction — 2026-12-29
 
@@ -177,3 +180,37 @@ Additional release files: `next.config.ts`, `app/reviews/page.tsx`, and `app/boo
 The owner answered "yes" to: "Do you authorize removing that unfinished project-publishing and customer-feedback system so I can deploy the completed version?" This explicitly resolves the scope issue raised by automatic approval review. The authorized release removes that unfinished system and admin/login, keeps existing reviews and the four static portfolio case studies, retains service/city pages and existing lead/booking integrations, and redirects the empty recent-jobs URL to `/reviews`.
 
 No application code changed after final build `-xEtV7vvsQxVX6C8csUll` and the successful 22-check release smoke. The approved preview deployment `dpl_83nNchNNKSeWzaLSEabmKZ3n2eyt` is READY at commit `18fa4cf64106bce3a6ab106c6f2f5b5932e47ce4`. A production-target build and live-domain checks follow this documentation-only authorization update.
+
+## Published — Work Order 01 production verification
+
+- **Date:** 2026-12-29, America/New_York.
+- **Production release commit:** `c5ce06c945651566a45752b97de240fa0c931860` on GitHub main.
+- **Production deployment:** `dpl_CtTGsuVDo3J5zTwRPdYhoDwv5geN`; target production; READY. Built with the project's production configuration, checked on its deployment URL, then promoted without rebuilding.
+- **Deployment record:** https://vercel.com/tammerdarwish-9728s-projects/securelifts-site/CtTGsuVDo3J5zTwRPdYhoDwv5geN
+- **Live proof:** https://securelifts.com/locations#our-locations and https://securelifts.com/contact
+- **Domain verification:** Vercel confirmed securelifts.com points to that deployment; production alias mappings completed. Normal automatic custom-domain assignment was restored after release.
+- **Rollback retained:** previous production deployment `dpl_BttZNFQ9Zj6o5rVssBHUnJdYnYCq` was not deleted. No database records or external business accounts were changed or removed.
+
+### Actual final results
+
+| Check | Result |
+| --- | --- |
+| Local production build, TypeScript, lint, SEO integrity and diff formatting | Passed; 1,020 generated pages, 164 source files checked for SEO integrity. |
+| Final release-continuity smoke | 22/22 passed, zero browser errors, server stopped cleanly. |
+| Staged production checks | Locations, Contact, Reviews and Book Service returned 200 with expected content; admin/login returned 404. |
+| Live Locations, Contact, Reviews and Book Service | All returned 200 with exact securelifts.com canonicals and no X-Robots-Tag noindex. Both addresses appeared where required, including the shared footer; corrected customer copy and FieldPulse destination verified. |
+| Live retained content | All four static portfolio case studies, five representative city repair pages (Miami, Fort Lauderdale, Greenacres, Jupiter, Homestead), and commercial, industrial, opener and hurricane pages returned 200, with correct canonicals and no noindex directives. |
+| Live robots and sitemap | Both returned 200. Robots permits public crawling and references the live sitemap. Sitemap contained 809 URLs, including Locations/Contact/Reviews, without preview-domain, admin or retired-feed URLs. |
+| Retired system continuity | `/recent-jobs-reviews` returns 307 to `/reviews`; `/admin` and `/admin/login` return 404 with noindex metadata. |
+| Live browser | Opened https://securelifts.com/locations#our-locations in shared Chrome. Verified exact Miami and Greenacres Unit 505 addresses, both Maps destination URLs, approved telephone links, red Call backgrounds with white text, non-red booking buttons, replacement customer wording and no horizontal overflow at the inspected desktop viewport. Prior mobile/tablet/desktop checks are recorded above. |
+| Post-release error scan | No error/fatal runtime logs were returned for this production deployment in the queried 15-minute window. This is an initial observation, not a guarantee of future delivery or uptime. |
+
+The live checks covered 22 distinct URLs in total. No real lead email, CRM record or booking was submitted during validation; provider delivery was not retested end to end. Existing production integration configuration and source were preserved.
+
+### Remaining work
+
+- Greenacres-specific hours and verified Google-profile details are still unconfirmed and remain omitted.
+- Multi-location structured-data work, including the pre-existing Reviews FAQ visibility/schema alignment, remains Work Order 08.
+- Next dependency-ready task: Work Order 02, the two-location/profile identity crosswalk. This release does not claim a completed copy audit of every other page or guaranteed ranking/revenue improvements.
+
+This record is a documentation-only update after the verified production release; application code is unchanged from the release commit above.
